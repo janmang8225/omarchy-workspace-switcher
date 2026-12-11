@@ -1,0 +1,6 @@
+
+--- a/WorkspacesModel.js
++++ b/WorkspacesModel.js
+@@ -19 +19 @@
+-function label(id) { return id === 10 ? "0" : String(id) }
++function label(id) { return String(id) }

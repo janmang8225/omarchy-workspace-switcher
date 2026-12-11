@@ -1,0 +1,31 @@
+
+#!/usr/bin/env bash
+set -euo pipefail
+
+action="${1:-}"
+
+case "$action" in
+  focus|move|silent) ;;
+  *)
+    echo "Usage: $0 {focus|move|silent}" >&2
+    exit 2
+    ;;
+esac
+
+workspace="$(omarchy-menu-input "Workspace number" --width 320)" || exit 0
+
+# Accept positive whole numbers only.
+[[ "$workspace" =~ ^[1-9][0-9]*$ ]] || exit 1
+(( workspace <= 2147483647 )) || exit 1
+
+case "$action" in
+  focus)
+    hyprctl dispatch "hl.dsp.focus({ workspace = \"$workspace\" })"
+    ;;
+  move)
+    hyprctl dispatch "hl.dsp.window.move({ workspace = \"$workspace\", follow = true })"
+    ;;
+  silent)
+    hyprctl dispatch "hl.dsp.window.move({ workspace = \"$workspace\", follow = false })"
+    ;;
+esac
