@@ -1,164 +1,129 @@
-
 # Omarchy Workspace Switcher
 
 ![Repository Views](https://visitor-badge.laobi.icu/badge?page_id=janmang8225.omarchy-workspace-switcher)
 
-**Access and manage more than 9 workspaces in Omarchy.**
+**Access and manage workspaces beyond Omarchy's default number-key shortcuts.**
 
-Want to use workspace 10, 11, 12, or even higher in Omarchy?
+Omarchy Workspace Switcher lets you navigate to any positive numbered workspace by entering its ID directly. It also provides quick ways to move windows between workspaces, with or without switching to the destination.
 
-This project lets you enter a workspace number directly instead of relying only on the default number-key shortcuts.
+## Features
 
-You can:
-- Switch to any positive numbered workspace.
-- Move windows to another workspace.
-- Move windows without leaving your current workspace.
-- Access workspace numbers beyond 9.
+- **Direct workspace navigation** — switch to any numbered workspace.
+- **Move and follow** — move the focused window and switch to its destination.
+- **Move silently** — move a window while staying on your current workspace.
+- **Extended workspace IDs** — access workspace 10, 11, 12, and beyond.
 
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
 |---|---|
-| `Super + /` | Enter a number and switch to that workspace |
-| `Super + Shift + /` | Move the focused window and switch to its destination |
+| `Super + /` | Enter a workspace number and switch to it |
+| `Super + Shift + /` | Move the focused window and follow it |
 | `Super + Shift + Alt + /` | Move the focused window without switching |
 
 ### Example
 
-Want to open workspace 15?
+To switch to workspace `15`:
 
 1. Press `Super + /`.
 2. Enter `15`.
-3. Press Enter.
+3. Press `Enter`.
 
-You will switch to workspace 15.
-
-## Compatibility
-
-- **Designed for Omarchy 4.6**, based on the Omarchy 4.6.1-1 configuration.
-- Omarchy 4.5 compatibility has not been verified.
-- Uses Hyprland's Lua-based dispatch interface.
-- Requires `hyprctl` and Omarchy's `omarchy-menu-input`.
-
-This project has not been independently tested on a clean installation. Please report compatibility issues with your Omarchy version.
+You're now on workspace 15.
 
 ## Installation
 
-### 1. Download the project
+### Requirements
 
-Open your terminal and run:
+- Omarchy 4.6 (based on configuration version 4.6.1-1)
+- Git
+- `hyprctl`
+- Omarchy's `omarchy-menu-input`
+
+### Install
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/janmang8225/omarchy-workspace-switcher.git
-```
-
-Enter the project folder:
-
-```bash
 cd omarchy-workspace-switcher
 ```
 
-### 2. Install the script
-
-Run:
+Run the installer:
 
 ```bash
 ./install.sh
 ```
 
-The script will be installed at:
+The installer automatically:
 
-```text
-~/.local/bin/omarchy-workspace-prompt
-```
+- Installs the workspace prompt script to `~/.local/bin/omarchy-workspace-prompt`.
+- Adds all three keyboard shortcuts to your Omarchy bindings.
+- Creates a backup before modifying the bindings.
+- Reloads Hyprland to apply the changes.
 
-### 3. Add the keyboard shortcuts
+**Installation complete.** No manual configuration is required.
 
-Open your existing Omarchy user bindings file.
+Running the installer again will not add duplicate shortcuts.
 
-Copy the entire contents of:
+## Usage
 
-```text
-config/bindings.lua
-```
+### Switch to a workspace
 
-Paste it into your existing bindings file.
+Press `Super + /`, enter the workspace number, and press `Enter`.
 
-**Important:** Add the code to your existing Omarchy bindings configuration. Do not create a separate bindings file just for this project.
+### Move a window and switch to its destination
 
-### 4. Reload Hyprland
+Focus a window, press `Super + Shift + /`, enter the destination workspace, and press `Enter`.
 
-Run:
+### Move a window without switching
 
-```bash
-hyprctl reload
-```
+Focus a window, press `Super + Shift + Alt + /`, enter the destination workspace, and press `Enter`.
 
-Installation is complete!
+**Input validation:** Only positive whole numbers are accepted. The maximum supported workspace ID is `2147483647`.
 
-## How to Use
+## Compatibility
 
-### Switch workspaces
+| Component | Support |
+|---|---|
+| Omarchy 4.6 | Designed for |
+| Omarchy 4.6.1-1 | Configuration reference |
+| Omarchy 4.5 | Not verified |
+| Hyprland | Lua-based dispatch interface |
 
-Press `Super + /`, enter the workspace number, and press Enter.
+This project has not been independently tested on a clean installation. Compatibility issues and bug reports are welcome.
 
-### Move a window and follow it
+## Optional: Workspace 10 Display Fix
 
-Focus a window, press `Super + Shift + /`, enter the destination number, and press Enter.
+Some custom workspace indicators display workspace `10` as `0`. This is a separate display issue and does not affect workspace navigation.
 
-You will move the window and switch to its destination workspace.
-
-### Move a window silently
-
-Focus a window, press `Super + Shift + Alt + /`, enter the destination number, and press Enter.
-
-The window moves, but you remain on your current workspace.
-
-Only positive whole numbers are accepted. The script accepts workspace numbers up to 2147483647.
-
-## Optional: Fix Workspace 10 Showing as 0
-
-Some custom workspace indicators may display workspace 10 as `0`.
-
-This is a separate display issue. It does not prevent you from accessing workspace 10.
-
-If your indicator uses the same label function, follow the instructions in:
+If your indicator has this issue, see:
 
 ```text
 patches/workspace-indicator/README.md
 ```
 
-The fix changes the label so workspace 10 displays as `10`.
+The optional patch changes the workspace label function so workspace `10` displays correctly as `10`.
 
-This step is optional and does not affect the workspace switcher.
+This fix is independent of the workspace switcher.
 
 ## Uninstallation
 
-### 1. Remove the installed script
-
-Run this from the project folder:
+From the cloned repository, run:
 
 ```bash
 ./uninstall.sh
 ```
 
-### 2. Remove the keyboard shortcuts
+Then remove the three shortcut bindings and their corresponding `hl.unbind(...)` entries from your Omarchy bindings file.
 
-Open your existing Omarchy bindings file.
-
-Remove the three `o.bind(...)` lines and their corresponding `hl.unbind(...)` lines that you added during installation.
-
-### 3. Reload Hyprland
-
-Run:
+Reload Hyprland:
 
 ```bash
 hyprctl reload
 ```
 
-The workspace switcher is now removed.
-
-The optional workspace indicator fix is separate. Restore the original label function if you also want to undo that change.
+The installed prompt script and workspace-switcher bindings are now removed. If you applied the optional indicator patch, restore its original label function separately.
 
 ## Project Structure
 
@@ -178,28 +143,24 @@ omarchy-workspace-switcher/
 └── README.md
 ```
 
-## How It Works
+## Implementation
 
-The script opens Omarchy's input prompt and reads the workspace number.
+The workspace prompt uses Omarchy's `omarchy-menu-input` to collect a workspace ID and Hyprland's Lua-based dispatch interface to perform the requested action.
 
-It then uses Hyprland's dispatch interface:
+| Operation | Dispatch |
+|---|---|
+| Switch workspace | `hl.dsp.focus()` |
+| Move window and follow | `hl.dsp.window.move({ follow = true })` |
+| Move window silently | `hl.dsp.window.move({ follow = false })` |
 
-- `hl.dsp.focus()` switches to a workspace.
-- `hl.dsp.window.move({ follow = true })` moves a window and follows it.
-- `hl.dsp.window.move({ follow = false })` moves a window without switching.
-
-The project does not need you to create workspaces in advance. Entering a valid unused numeric workspace ID opens it.
-
-## Search Keywords
-
-Omarchy workspace switcher, Omarchy more than 9 workspaces, Omarchy more than 10 workspaces, how to access workspace 10 in Omarchy, how to use workspace 11 in Omarchy, Omarchy workspace 12, switch to higher numbered workspaces, Omarchy numbered workspaces, Hyprland workspace number prompt, move windows between workspaces in Omarchy.
+Workspaces do not need to be created in advance. Entering an unused numeric workspace ID opens it.
 
 ## References
 
-- [Omarchy GitHub](https://github.com/omacom/omarchy)
+- [Omarchy](https://github.com/omacom/omarchy)
 - [Omarchy Hotkeys Manual](https://omarchy.org/manual/hotkeys/)
 - [Hyprland Dispatchers](https://wiki.hypr.land/0.54.0/configuring/dispatchers/)
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
